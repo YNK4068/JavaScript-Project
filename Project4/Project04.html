@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Scheduler</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+      }
+
+      .container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      .input-group {
+        margin-bottom: 10px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .input-group input,
+      .input-group select {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 16px;
+        background-color: #2b3d68;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .edit {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 16px;
+        background-color: orange;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .edit:hover {
+        background-color: #df9000;
+      }
+      .delete {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 16px;
+        background-color: orange;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .delete:hover {
+        background-color: #db0101;
+      }
+
+      button:hover {
+        background-color: #1c2850;
+      }
+
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 5px;
+      }
+
+      button.edit {
+        background-color: #ffa500;
+      }
+
+      button.delete {
+        background-color: #ff0000;
+      }
+
+      .low-priority {
+        color: #007bff;
+        display: inline;
+      }
+
+      .medium-priority {
+        color: #ffc107;
+        display: inline;
+      }
+
+      .high-priority {
+        color: #dc3545;
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Task Scheduler</h2>
+      <div class="input-group">
+        <label for="taskName">Task Name:</label>
+        <input type="text" id="taskName" placeholder="Enter task name" />
+      </div>
+      <div class="input-group">
+        <label for="dueDate">Due Date:</label>
+        <input type="date" id="dueDate" />
+      </div>
+      <div class="input-group">
+        <label for="priority">Priority:</label>
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <button onclick="addTask()">Add Task</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      let taskName = document.getElementById("taskName");
+      let dueDate = document.getElementById("dueDate")
+      let priority = document.getElementById("priority")
+      let taskList = document.getElementById("taskList")
+      let taskId = 0
+
+      //Function for delete task
+      function deleteTask(element){
+         let li = element.closest("li")
+         let liId = li.id
+         let deleteTaskId = document.getElementById(liId)
+         deleteTaskId.remove()
+      }
+
+      //Function for edit task
+      function editTask(element){
+         let li = element.closest("li")
+         let liId = li.id
+         let editTaskId = document.getElementById(liId)
+         let task = editTaskId.getElementsByTagName("p");
+         let newTask = prompt("Enter task name")
+         task[0].textContent = `${newTask} `
+      }
+
+     //Function for add task in list
+      function addTask(){
+          let priorityColor;
+
+          //Checking that user enter task or not
+          if(!taskName.value || !dueDate.value){
+              alert("all fields are required");
+              return
+          }
+
+          //Setting the priority in variable
+          if(priority.value === "high"){
+              priorityColor = "high-priority"
+          }
+          else if(priority.value === "medium"){
+              priorityColor = "medium-priority"
+          }
+          else{
+              priorityColor = "low-priority"
+          }
+
+          //Creating the list item
+          let li = document.createElement("li")
+          li.id = `listId${taskId++}`
+          li.innerHTML = `<div>
+                              <p class = "${priorityColor}">${taskName.value} - </p><p class = "${priorityColor}">Due: ${dueDate.value}</p>
+                              <div>
+                                  <button class = "edit" onclick="editTask(this)">Edit</button>
+                                  <button class = "delete" onclick="deleteTask(this)">Delete</button>
+                              </div>
+                          </div>`
+          
+          if(priority.value === "high"){
+            taskList.prepend(li)  //prepending the list item to ul
+          }else{
+            taskList.append(li)  //Appending the list item to ul
+          }
+          taskName.value = ""  
+          dueDate.value = ""
+      }
+    </script>
+  </body>
+</html>

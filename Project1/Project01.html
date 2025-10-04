@@ -1,0 +1,153 @@
+<!-- Project 1 : OTP Validation -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #e9ecef;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: auto;
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+      }
+
+      .btn-primary,
+      .btn-success {
+        margin-right: 10px;
+      }
+
+      #display {
+        font-size: 24px;
+        margin-top: 10px;
+      }
+      .correct {
+        color: green;
+      }
+      .wrong {
+        color: red;
+      }
+    </style>
+    <title>OTP Verification</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <label for="otp">OTP:</label>
+      <input type="text" id="otp" class="input" />
+      <button class="btn btn-primary" onclick="getOtp()">Get Otp</button>
+      <button class="btn btn-success" onclick="checkOtp()">Check Otp</button>
+      <p id="timer"></p>
+      <h1 id="display"></h1>
+    </div>
+
+    <script>
+      let totalSeconds = 120; // 2 minutes * 60 seconds
+      let countdownInterval;
+      const timer = document.getElementById('timer');
+      const otp = document.getElementById("otp")
+      const display = document.getElementById("display")
+      let generateOtp;
+      let isOtpGenerate = false;
+
+
+      function startTimer() {
+          if (countdownInterval) {
+              clearInterval(countdownInterval);
+          }
+
+          countdownInterval = setInterval(function() {
+              const minutes = Math.floor(totalSeconds / 60);
+              const seconds = totalSeconds % 60;
+              isOtpGenerate = true
+
+              
+              const displayMinutes = String(minutes).padStart(2, '0');
+              const displaySeconds = String(seconds).padStart(2, '0');
+
+            
+              timer.textContent = `${displayMinutes}:${displaySeconds}`;
+
+              
+              if (totalSeconds <= 0) {
+                  clearInterval(countdownInterval);
+                  timer.textContent = "Time up! Click Get OTP to regenerate.";
+                  isOtpGenerate = false
+                  totalSeconds = 120;
+              } else {
+                  totalSeconds--;
+              }
+          }, 1000);
+      }
+
+      // Function for generate otp
+      function getOtp(){
+          if (isOtpGenerate) {
+              alert("OTP has already generated! regenerate after 2 minutes");
+              return;
+          }
+          clearInterval(countdownInterval);
+          totalSeconds = 120; 
+          isOtpGenerate = false; 
+
+          timer.textContent = "";
+          display.textContent = "";
+
+          startTimer();
+
+          let generatedOtp = parseInt(Math.random() * (10000 - 1000) + 1000);
+          alert(`Your OTP is : ${generatedOtp}`)
+          generateOtp = generatedOtp
+      }
+
+
+      // Function for check otp
+      function checkOtp(){
+
+          if(generateOtp === parseInt(otp.value)){
+              clearInterval(countdownInterval);
+              if(totalSeconds<=0){
+                  alert("OTP is expired")
+                  return
+              }
+              display.innerText = "Verified!"
+              display.classList.add("correct")
+              display.classList.remove("wrong")
+              alert("OTP matched successfully.")
+              isOtpGenerate = false
+              totalSeconds = 120;
+
+
+          }
+          else{
+              alert("OTP is not match");
+              display.innerText = "Invalid OTP"
+              display.classList.add("wrong")
+              display.classList.remove("correct")
+
+          }
+      }
+    </script>
+  </body>
+</html>
